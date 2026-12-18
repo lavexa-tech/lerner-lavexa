@@ -70,7 +70,7 @@ export function SiteLayout() {
           observer.unobserve(entry.target)
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     )
 
     targets.forEach((target) => observer.observe(target))
