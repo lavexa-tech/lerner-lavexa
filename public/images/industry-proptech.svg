@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="320" y1="0" x2="320" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#DCE3EB"/></linearGradient>
+    <linearGradient id="buildings" x1="142" y1="89" x2="483" y2="348" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#AEBBC8"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v400H0z"/>
+  <circle cx="482" cy="91" r="48" fill="#fff" fill-opacity=".7"/>
+  <path fill="#24384D" fill-opacity=".12" d="M74 346h492v14H74z"/>
+  <path fill="url(#buildings)" stroke="#8794A2" stroke-opacity=".5" stroke-width="2" d="M112 202h119v144H112zm119-83h122v227H231zm122 47h171v180H353z"/>
+  <path stroke="#fff" stroke-width="6" d="M171 202v144m120-225v225m-119-159h119m-119 63h119m-119 61h119m63-178v213m-60-166h60m-60 61h60m-60 59h60m60-133v180m-61-120h171m-171 59h171"/>
+  <path stroke="#435F7A" stroke-linecap="round" stroke-width="3" d="m109 181 62-48 64 48m-6-75 63-50 63 50"/>
+</svg>

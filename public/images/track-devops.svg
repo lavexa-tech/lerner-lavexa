@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" fill="none">
+  <defs>
+    <linearGradient id="background" x1="80" y1="30" x2="1120" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F9FC"/>
+      <stop offset=".58" stop-color="#EEF3F8"/>
+      <stop offset="1" stop-color="#DCE3EB"/>
+    </linearGradient>
+    <linearGradient id="pipeline" x1="165" y1="420" x2="1035" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8794A2"/>
+      <stop offset=".5" stop-color="#58738F"/>
+      <stop offset="1" stop-color="#24384D"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#8794A2" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <title>DevOps continuous integration and deployment pipeline</title>
+  <path fill="url(#background)" d="M0 0h1200v850H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v850H0z"/>
+  <path stroke="url(#pipeline)" stroke-linecap="round" stroke-width="12" d="M166 422h866"/>
+  <path fill="#24384D" d="m1009 399 43 23-43 23v-46Z"/>
+  <rect x="95" y="264" width="210" height="306" rx="23" fill="#24384D" fill-opacity=".1"/>
+  <rect x="78" y="247" width="210" height="306" rx="23" fill="#fff" stroke="#C5CED8" stroke-width="3"/>
+  <rect x="78" y="247" width="210" height="52" rx="23" fill="#8794A2"/>
+  <path fill="#8794A2" d="M78 276h210v23H78z"/>
+  <circle cx="105" cy="273" r="7" fill="#EEF3F8"/>
+  <rect x="124" y="266" width="112" height="13" rx="6.5" fill="#fff" fill-opacity=".82"/>
+  <circle cx="183" cy="373" r="38" fill="#EEF3F8" stroke="#C5CED8" stroke-width="2"/>
+  <path stroke="#24384D" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" d="m170 358-17 15 17 15m26-30 17 15-17 15m-4-36-13 42"/>
+  <rect x="112" y="431" width="142" height="13" rx="6.5" fill="#8794A2"/>
+  <rect x="112" y="457" width="103" height="10" rx="5" fill="#C5CED8"/>
+  <rect x="112" y="493" width="82" height="28" rx="14" fill="#EEF3F8"/>
+  <rect x="336" y="264" width="210" height="306" rx="23" fill="#24384D" fill-opacity=".1"/>
+  <rect x="319" y="247" width="210" height="306" rx="23" fill="#fff" stroke="#C5CED8" stroke-width="3"/>
+  <rect x="319" y="247" width="210" height="52" rx="23" fill="#58738F"/>
+  <path fill="#58738F" d="M319 276h210v23H319z"/>
+  <circle cx="346" cy="273" r="7" fill="#EEF3F8"/>
+  <rect x="365" y="266" width="112" height="13" rx="6.5" fill="#fff" fill-opacity=".88"/>
+  <circle cx="424" cy="373" r="38" fill="#EEF3F8" stroke="#C5CED8" stroke-width="2"/>
+  <path stroke="#24384D" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" d="m408 375 11 12 23-27"/>
+  <rect x="353" y="431" width="142" height="13" rx="6.5" fill="#8794A2"/>
+  <rect x="353" y="457" width="103" height="10" rx="5" fill="#C5CED8"/>
+  <rect x="353" y="493" width="82" height="28" rx="14" fill="#EEF3F8"/>
+  <rect x="577" y="264" width="210" height="306" rx="23" fill="#24384D" fill-opacity=".1"/>
+  <rect x="560" y="247" width="210" height="306" rx="23" fill="#fff" stroke="#C5CED8" stroke-width="3"/>
+  <rect x="560" y="247" width="210" height="52" rx="23" fill="#24384D"/>
+  <path fill="#24384D" d="M560 276h210v23H560z"/>
+  <circle cx="587" cy="273" r="7" fill="#EEF3F8"/>
+  <rect x="606" y="266" width="112" height="13" rx="6.5" fill="#fff" fill-opacity=".82"/>
+  <g fill="#EEF3F8" stroke="#8794A2" stroke-width="2">
+    <path d="m622 354 25-15 25 15v29l-25 15-25-15v-29Z"/>
+    <path d="m661 354 25-15 25 15v29l-25 15-25-15v-29Z"/>
+    <path d="m642 388 25-15 25 15v29l-25 15-25-15v-29Z"/>
+  </g>
+  <rect x="594" y="456" width="142" height="13" rx="6.5" fill="#8794A2"/>
+  <rect x="594" y="482" width="103" height="10" rx="5" fill="#C5CED8"/>
+  <rect x="594" y="518" width="82" height="28" rx="14" fill="#EEF3F8"/>
+  <rect x="818" y="264" width="210" height="306" rx="23" fill="#24384D" fill-opacity=".1"/>
+  <rect x="801" y="247" width="210" height="306" rx="23" fill="#fff" stroke="#C5CED8" stroke-width="3"/>
+  <rect x="801" y="247" width="210" height="52" rx="23" fill="#24384D"/>
+  <path fill="#24384D" d="M801 276h210v23H801z"/>
+  <circle cx="828" cy="273" r="7" fill="#EEF3F8"/>
+  <rect x="847" y="266" width="112" height="13" rx="6.5" fill="#fff" fill-opacity=".82"/>
+  <circle cx="906" cy="374" r="38" fill="#EEF3F8" stroke="#C5CED8" stroke-width="2"/>
+  <path stroke="#58738F" stroke-linecap="round" stroke-width="7" d="M906 349v27l20 13"/>
+  <circle cx="906" cy="374" r="4" fill="#58738F"/>
+  <rect x="835" y="431" width="142" height="13" rx="6.5" fill="#8794A2"/>
+  <rect x="835" y="457" width="103" height="10" rx="5" fill="#C5CED8"/>
+  <rect x="835" y="493" width="82" height="28" rx="14" fill="#EEF3F8"/>
+  <circle cx="183" cy="422" r="14" fill="#24384D" stroke="#fff" stroke-width="5"/>
+  <circle cx="424" cy="422" r="14" fill="#58738F" stroke="#fff" stroke-width="5"/>
+  <circle cx="665" cy="422" r="14" fill="#58738F" stroke="#fff" stroke-width="5"/>
+  <circle cx="906" cy="422" r="14" fill="#24384D" stroke="#fff" stroke-width="5"/>
+  <g fill="#24384D" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">
+    <text x="183" y="616">BUILD</text>
+    <text x="424" y="616">TEST</text>
+    <text x="665" y="616">PACKAGE</text>
+    <text x="906" y="616">DEPLOY</text>
+  </g>
+  <text x="600" y="756" fill="#24384D" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">DEVOPS / AUTOMATION · DELIVERY · OBSERVABILITY</text>
+</svg>

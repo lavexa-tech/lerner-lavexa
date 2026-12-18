@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="700" y1="0" x2="700" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".52" stop-color="#F7F9FC"/>
+      <stop offset="1" stop-color="#DCE3EB"/>
+    </linearGradient>
+    <linearGradient id="glassFront" x1="470" y1="250" x2="1000" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#DCE3EB" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#8798AA" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="glassSide" x1="1000" y1="170" x2="1230" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EFF4"/>
+      <stop offset="1" stop-color="#AEBBC8"/>
+    </linearGradient>
+    <linearGradient id="glassTower" x1="130" y1="300" x2="470" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#C5CED8" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="425" y1="285" x2="955" y2="870" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".7" stop-color="#58738F" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".02"/>
+    </linearGradient>
+    <radialGradient id="atmosphere" cx="0" cy="0" r="1" gradientTransform="matrix(0 610 -920 0 940 170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="30" y="130" width="1320" height="870" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="windows" width="52" height="58" patternUnits="userSpaceOnUse">
+      <path d="M1 1h48v52H1z" fill="#F7F9FC" fill-opacity=".26" stroke="#58738F" stroke-opacity=".16"/>
+      <path d="M25 1v52" stroke="#fff" stroke-opacity=".7"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1400v1000H0z"/>
+  <path fill="url(#atmosphere)" d="M0 0h1400v1000H0z"/>
+  <path fill="#24384D" fill-opacity=".14" filter="url(#softShadow)" d="M78 795h1190v112H78z"/>
+  <path fill="url(#glassTower)" d="m88 432 178-94 188 38v496H88z"/>
+  <path fill="url(#windows)" fill-opacity=".8" d="m88 432 178-94 188 38v496H88z"/>
+  <path stroke="#fff" stroke-opacity=".88" stroke-width="8" d="m266 338 1 534M88 432l366-56M88 533l366-1M88 650h366M88 767h366"/>
+  <path fill="#DCE3EB" d="m454 376 54 20v476h-54z"/>
+  <path fill="url(#glassSide)" d="m508 299 504-135 264 86v622H508z"/>
+  <path fill="url(#glassFront)" d="m315 348 497-214 200 30v708H315z"/>
+  <path fill="url(#windows)" fill-opacity=".78" d="m315 348 497-214 200 30v708H315z"/>
+  <path fill="url(#reflection)" d="m315 348 497-214 200 30v708H315z"/>
+  <path stroke="#fff" stroke-opacity=".9" stroke-width="10" d="m812 134 1 738M315 348l697-184M315 472l697-184M315 600l697-183M315 728l697-183M315 858l697-183"/>
+  <path stroke="#8794A2" stroke-opacity=".45" stroke-width="4" d="m416 305 1 567M522 259l1 613M630 213l1 659M713 176l1 696"/>
+  <path fill="#AEBBC8" fill-opacity=".56" d="m1012 164 264 86v622h-264z"/>
+  <path fill="url(#windows)" fill-opacity=".64" d="m1012 164 264 86v622h-264z"/>
+  <path stroke="#fff" stroke-opacity=".78" stroke-width="8" d="m1012 164 264 86M1012 305l264 73M1012 446l264 60M1012 587l264 47M1012 728l264 34M1100 193v679M1187 222v650"/>
+  <path fill="#8794A2" fill-opacity=".45" d="M0 872h1400v128H0z"/>
+  <path stroke="#fff" stroke-opacity=".76" stroke-width="8" d="M0 875h1400"/>
+  <path stroke="#58738F" stroke-opacity=".18" stroke-width="2" d="M0 932h1400"/>
+</svg>

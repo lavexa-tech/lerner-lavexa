@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="320" y1="0" x2="320" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#DCE3EB"/></linearGradient>
+    <linearGradient id="tower" x1="185" y1="80" x2="455" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#AEBBC8"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v400H0z"/>
+  <circle cx="495" cy="90" r="65" fill="#fff" fill-opacity=".6"/>
+  <path fill="#24384D" fill-opacity=".1" d="M80 346h480v20H80z"/>
+  <path fill="url(#tower)" stroke="#8794A2" stroke-opacity=".5" stroke-width="2" d="m162 142 154-72 163 72v204H162z"/>
+  <path stroke="#fff" stroke-width="8" d="m316 75 1 271M162 142l154-72 163 72M162 206h317M162 275h317"/>
+  <path stroke="#58738F" stroke-opacity=".6" stroke-width="3" d="M202 169v37m58-63v26m116-26v26m57 0v-26M202 238v37m58-51v51m116-51v51m57-37v37"/>
+  <path stroke="#435F7A" stroke-linecap="round" stroke-width="4" d="m198 319 54-27 53 9 54-48 59 12 60-62"/>
+  <circle cx="478" cy="203" r="7" fill="#58738F"/>
+</svg>
