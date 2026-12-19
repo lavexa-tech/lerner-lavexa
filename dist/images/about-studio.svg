@@ -1,15 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
-  <rect width="960" height="540" fill="#EDEEEC"/>
-  <rect x="64" y="64" width="832" height="412" fill="#FFFFFF" stroke="#BEC9C2"/>
-  <rect x="96" y="112" width="280" height="320" fill="#F3F4F2" stroke="#BEC9C2"/>
-  <rect x="120" y="140" width="232" height="24" fill="#DAE5DE"/>
-  <rect x="120" y="180" width="180" height="12" fill="#BEC9C2"/>
-  <rect x="120" y="208" width="200" height="12" fill="#BEC9C2"/>
-  <rect x="120" y="236" width="160" height="12" fill="#BEC9C2"/>
-  <rect x="120" y="280" width="232" height="120" fill="#FFFFFF" stroke="#004532"/>
-  <rect x="416" y="112" width="440" height="200" fill="#F9FAF8" stroke="#004532"/>
-  <path d="M456 172H776M456 212H720M456 252H800" stroke="#065F46" stroke-width="2"/>
-  <rect x="416" y="340" width="200" height="92" fill="#DAE5DE" stroke="#BEC9C2"/>
-  <rect x="656" y="340" width="200" height="92" fill="#FFFFFF" stroke="#904D00"/>
-  <text x="96" y="510" fill="#004532" font-family="Syne, sans-serif" font-size="20" font-weight="700">LAVEXA Engineering Studio</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="480" y1="0" x2="480" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#EEF3F8"/>
+    </linearGradient>
+    <linearGradient id="window" x1="260" y1="76" x2="740" y2="398" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F9FC"/>
+      <stop offset=".58" stop-color="#DCE3EB"/>
+      <stop offset="1" stop-color="#C5CED8"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="370" y1="135" x2="690" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#AEBBC8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h960v540H0z"/>
+  <path fill="#fff" d="M42 44h876v414H42z"/>
+  <path fill="url(#window)" stroke="#C5CED8" stroke-width="4" d="M120 74h720v315H120z"/>
+  <path fill="#fff" fill-opacity=".72" d="M140 94h680v270H140z"/>
+  <path fill="url(#tower)" stroke="#8794A2" stroke-opacity=".42" stroke-width="2" d="m222 222 126-74 103 45v171H222zm229-104 145 38v208H451zM632 206l107-55v213H632z"/>
+  <path stroke="#fff" stroke-width="7" d="m348 149 1 215m102-171 1 171m145-208v208m-374-142h229m0 72h229m-229-75h145m0 75h107"/>
+  <path fill="#DCE3EB" d="M80 410h800v18H80z"/>
+  <path fill="#8794A2" fill-opacity=".36" d="M0 456h960v84H0z"/>
+  <path fill="#24384D" fill-opacity=".12" d="M189 435h572l-39 24H229z"/>
+  <path fill="#fff" stroke="#C5CED8" stroke-width="3" d="M238 427h476l-30 20H268z"/>
+  <path stroke="#8794A2" stroke-linecap="round" stroke-width="4" d="M290 447v64m372-64v64"/>
+  <path fill="#58738F" fill-opacity=".8" d="M410 410h132v13H410z"/>
+  <path stroke="#fff" stroke-opacity=".9" stroke-width="4" d="M160 95v268m640-268v268"/>
 </svg>

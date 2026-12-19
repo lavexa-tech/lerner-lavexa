@@ -18,7 +18,7 @@ export const navGroups = []
 
 export const footerCompany = [
   { label: 'Home', to: '/' },
-  { label: 'Internships', to: '/internships' },
+  { label: 'Internship Program', to: '/internships' },
 ]
 
 export const footerServices = []

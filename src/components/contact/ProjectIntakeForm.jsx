@@ -7,6 +7,8 @@ import { CheckboxTile, Input, InputWithIcon, Textarea } from '../ui/Input'
 const initialState = {
   name: '',
   email: '',
+  company: '',
+  budget: '',
   tracks: ['application'],
   scope: '',
 }
@@ -32,17 +34,20 @@ export function ProjectIntakeForm() {
 
   function validate() {
     const next = {}
-    if (!form.name.trim()) next.name = 'Name or organization is required.'
+    if (!form.name.trim()) next.name = 'Your name is required.'
     if (!form.email.trim()) next.email = 'Email is required.'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = 'Enter a valid email address.'
     }
+    if (!form.company.trim()) next.company = 'Company name is required.'
     if (form.tracks.length === 0) next.tracks = 'Select at least one engineering track.'
     if (!form.scope.trim()) next.scope = 'Project scope is required.'
 
     setErrors(next)
     if (Object.keys(next).length > 0) {
-      const firstInvalid = ['name', 'email', 'tracks', 'scope'].find((field) => next[field])
+      const firstInvalid = ['name', 'email', 'company', 'tracks', 'scope'].find(
+        (field) => next[field],
+      )
       const control =
         firstInvalid === 'tracks'
           ? document.querySelector('input[name="tracks"]')
@@ -68,14 +73,14 @@ export function ProjectIntakeForm() {
       await submitProjectIntake({
         name: form.name.trim(),
         email: form.email.trim(),
+        company: form.company.trim(),
+        budget: form.budget.trim(),
         tracks: trackLabels,
         scope: form.scope.trim(),
       })
 
       setStatus('success')
-      setMessage(
-        'Your project enquiry was received by the submission service. A principal architect will respond within one business day.',
-      )
+      setMessage('Your project request was accepted by the submission service.')
       setForm(initialState)
       setErrors({})
     } catch (error) {
@@ -90,33 +95,34 @@ export function ProjectIntakeForm() {
 
   return (
     <form
-      className="flex flex-col gap-7 rounded border border-outline-variant bg-white p-5 md:p-8"
+      data-reveal="card"
+      className="motion-card flex flex-col gap-7 rounded border border-outline-variant bg-surface-container-lowest p-5 md:p-8"
       onSubmit={handleSubmit}
       noValidate
     >
       <div className="flex flex-col gap-3 border-b border-outline-variant pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="mb-2 font-mono text-mono-sm uppercase tracking-[0.12em] text-forest">
+          <p className="mb-2 font-mono text-mono-sm uppercase tracking-[0.12em] text-secondary">
             Project enquiry
           </p>
           <h2 className="font-headline text-headline-sm text-charcoal md:text-headline-md">
-            Project Intake Specifications
+            Tell Us About Your Project
           </h2>
         </div>
-        <span className="w-fit rounded-sm border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
-          NDA READY
+        <span className="w-fit rounded-full border border-outline-variant bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
+          PROJECT BRIEF
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Input
-          label="Your Name / Organization"
+          label="Full Name"
           name="name"
           id="name"
           required
           disabled={status === 'submitting'}
-          autoComplete="organization"
-          placeholder="e.g. Marcus Chen — Meridian Pay"
+          autoComplete="name"
+          placeholder="Your name"
           value={form.name}
           error={errors.name}
           onChange={(event) => {
@@ -125,7 +131,7 @@ export function ProjectIntakeForm() {
           }}
         />
         <InputWithIcon
-          label="Email Address"
+          label="Business Email"
           name="email"
           id="email"
           type="email"
@@ -140,6 +146,32 @@ export function ProjectIntakeForm() {
           onChange={(event) => {
             setForm((current) => ({ ...current, email: event.target.value }))
             setErrors((current) => ({ ...current, email: '' }))
+          }}
+        />
+        <Input
+          label="Company Name"
+          name="company"
+          id="company"
+          required
+          disabled={status === 'submitting'}
+          autoComplete="organization"
+          placeholder="Your company"
+          value={form.company}
+          error={errors.company}
+          onChange={(event) => {
+            setForm((current) => ({ ...current, company: event.target.value }))
+            setErrors((current) => ({ ...current, company: '' }))
+          }}
+        />
+        <Input
+          label="Project Budget (optional)"
+          name="budget"
+          id="budget"
+          disabled={status === 'submitting'}
+          placeholder="Share an approximate range if known"
+          value={form.budget}
+          onChange={(event) => {
+            setForm((current) => ({ ...current, budget: event.target.value }))
           }}
         />
       </div>
@@ -176,13 +208,13 @@ export function ProjectIntakeForm() {
       </fieldset>
 
       <Textarea
-        label="Project Scope & Engineering Requirements"
+        label="Project Description"
         name="scope"
         id="scope"
         rows={5}
         required
         disabled={status === 'submitting'}
-        placeholder="Describe your target architecture, key integrations, compliance needs, and desired launch window..."
+        placeholder="Tell us about the challenge, goals, and any technical requirements..."
         description="Please do not include passwords, secrets, or sensitive personal information."
         value={form.scope}
         error={errors.scope}
@@ -201,7 +233,7 @@ export function ProjectIntakeForm() {
           disabled={status === 'submitting'}
           className="w-full sm:w-auto"
         >
-          {status === 'submitting' ? 'Submitting…' : 'Submit Project Specifications'}
+          {status === 'submitting' ? 'Submitting…' : 'Submit Project Request'}
         </Button>
       </div>
 
@@ -209,10 +241,10 @@ export function ProjectIntakeForm() {
         <p
           role={status === 'error' ? 'alert' : 'status'}
           aria-live={status === 'error' ? 'assertive' : 'polite'}
-          className={`rounded border p-4 font-body text-body-sm ${
+          className={`field-feedback rounded border p-4 font-body text-body-sm ${
             status === 'error'
               ? 'border-error bg-error-container text-on-error-container'
-              : 'border-forest/25 bg-forest/5 text-forest'
+              : 'border-secondary/30 bg-secondary/5 text-on-surface'
           }`}
         >
           {message}

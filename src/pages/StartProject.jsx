@@ -11,7 +11,7 @@ export function StartProject() {
         title={pageMeta.startProject.title}
         description={pageMeta.startProject.description}
       />
-      <section className="bg-paper">
+      <section data-reveal="section" className="bg-paper">
         <Container className="grid grid-cols-1 items-stretch gap-6 py-10 md:grid-cols-12 md:gap-8 md:py-16">
           <div className="md:col-span-5">
             <ContactChannels />

@@ -26,12 +26,6 @@ export function Footer() {
           <Button to="/internships#apply" variant="secondary" className="px-4 py-2">
             Apply Now
           </Button>
-          <a
-            href={`mailto:${site.email}`}
-            className="motion-link w-fit break-all font-mono text-mono-sm text-on-surface-variant transition-colors hover:text-primary"
-          >
-            {site.email}
-          </a>
         </nav>
       </div>
 

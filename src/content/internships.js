@@ -20,11 +20,11 @@ export const learningMethodology = [
 export const internshipBenefits = [
   {
     title: 'Practical Technical Training',
-    body: 'Learn modern technologies through structured technical training, guided explanations, hands-on exercises and practical assignments. Develop a strong understanding of concepts and learn how to apply them in engineering scenarios.',
+    body: 'Learn modern technologies through structured technical training, guided explanations, hands-on exercises and practical assignments.',
   },
   {
     title: 'Real-World Project Experience',
-    body: 'Apply the knowledge gained during training by developing one structured project in your selected technology track. Progress through Beginner, Intermediate and Advanced stages while strengthening your technical understanding, implementation skills and problem-solving abilities.',
+    body: 'Apply your knowledge by developing one structured project in your selected technology track. Progress through Beginner, Intermediate and Advanced stages.',
   },
   {
     title: 'Internship Certificate',
@@ -32,7 +32,7 @@ export const internshipBenefits = [
   },
   {
     title: 'Placement Assistance',
-    body: 'LAVEXA provides placement assistance to support eligible interns in preparing for career opportunities. This includes resume guidance, interview preparation, technical interview support and job opportunity guidance. Placement or employment is not guaranteed.',
+    body: 'LAVEXA provides placement assistance to support eligible interns through resume guidance, interview preparation, technical interview support and job opportunity guidance.',
   },
   {
     title: 'Mentorship & Career Guidance',
@@ -48,8 +48,8 @@ export const internshipTracks = [
     slug: 'software-development',
     title: 'Software Development',
     icon: 'software',
-    image: '/images/track-software-development-photo.jpg',
-    imageAlt: 'Illustrative stock photo of a software development workspace with a laptop displaying code',
+    image: '/images/Software Development.jpeg',
+    imageAlt: 'Software developers working in a professional software development workspace',
     summary: 'Build dependable software from problem definition through tested, documented delivery.',
     introduction:
       'Learn to turn a problem into a dependable software system, from the first data model to tested features and a clear technical handoff. The track emphasizes readable code, deliberate engineering decisions, and practical feedback.',
@@ -172,8 +172,8 @@ export const internshipTracks = [
     slug: 'web-development',
     title: 'Web Development',
     icon: 'web',
-    image: '/images/track-web-development-photo.jpg',
-    imageAlt: 'Illustrative stock photo of responsive web page wireframes being sketched',
+    image: '/images/Web.jpeg',
+    imageAlt: 'Developer working on responsive web application interfaces',
     summary: 'Progress from accessible browser fundamentals to a responsive, full-stack web product.',
     introduction:
       'Progress from accessible browser fundamentals to a full-stack web product. Practice turning user needs into responsive interfaces, connecting them to dependable APIs, and communicating loading, empty, success, and error states clearly.',
@@ -300,8 +300,8 @@ export const internshipTracks = [
     slug: 'ai-machine-learning',
     title: 'AI & Machine Learning',
     icon: 'ai',
-    image: '/images/track-ai-machine-learning-photo.jpg',
-    imageAlt: 'Illustrative stock photo of blue illuminated circuitry representing AI computing hardware',
+    image: '/images/AI.jpeg',
+    imageAlt: 'Professional AI and machine learning engineering workspace',
     summary: 'Explore data, baseline models, evaluation, and responsible decision support.',
     introduction:
       'Learn to frame an AI problem as a decision, establish a simple baseline, and test whether a model adds value. The track balances practical experimentation with data provenance, uncertainty, privacy, and human oversight.',
@@ -430,10 +430,10 @@ export const internshipTracks = [
   },
   {
     slug: 'cloud-computing-aws',
-    title: 'Cloud Computing – AWS',
+    title: 'AWS Cloud',
     icon: 'aws',
-    image: '/images/track-aws-cloud-photo.jpg',
-    imageAlt: 'Illustrative stock photo of blue network cables connected to cloud infrastructure ports',
+    image: '/images/AWS.jpeg',
+    imageAlt: 'AWS cloud computing infrastructure workspace',
     summary: 'Plan secure, available AWS workloads with clear operational and cost assumptions.',
     introduction:
       'Learn how to plan an AWS workload around security, availability, and operational needs before selecting services. Start with diagrams and cost estimates; any account-based exercise should happen only in an explicitly approved, budget-controlled sandbox.',
@@ -566,8 +566,8 @@ export const internshipTracks = [
     slug: 'devops-engineering',
     title: 'DevOps Engineering',
     icon: 'devops',
-    image: '/images/track-devops-photo.jpg',
-    imageAlt: 'Illustrative stock photo of source code representing automated DevOps workflows',
+    image: '/images/Devops.jpeg',
+    imageAlt: 'DevOps engineer working on deployment and infrastructure screens',
     summary: 'Automate software delivery while keeping security, observability, and recovery visible.',
     introduction:
       'Build an end-to-end delivery mindset: make changes reviewable, automate useful checks, package repeatable artifacts, and plan for safe recovery. Practice operational ownership in local or mock environments before any production deployment.',

@@ -12,7 +12,7 @@ const variants = {
 }
 
 const base =
-  'motion-button inline-flex items-center justify-center gap-2 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:opacity-60'
+  'motion-button inline-flex items-center justify-center gap-2 rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:opacity-60'
 
 export function Button({
   as,

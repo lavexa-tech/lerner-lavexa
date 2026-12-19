@@ -30,30 +30,35 @@ export function Terms() {
         title={pageMeta.terms.title}
         description={pageMeta.terms.description}
       />
-      <section className="border-b border-white/10 bg-ink text-white">
+      <section data-reveal="section" className="border-b border-outline-variant bg-surface-container-low">
         <Container className="flex flex-col gap-5 py-14 md:py-20">
-          <SectionMarker className="text-amber-light">// Terms</SectionMarker>
-          <h1 className="max-w-3xl text-balance font-display text-display-md-mobile text-white md:text-display-md">
+          <SectionMarker>// Terms</SectionMarker>
+          <h1 className="max-w-3xl text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
             Website Terms
           </h1>
-          <p className="max-w-2xl text-pretty font-body text-body-lg leading-relaxed text-white/70">
+          <p className="max-w-2xl text-pretty font-body text-body-lg leading-relaxed text-on-surface-variant">
             A concise overview of the website and project enquiry process. This draft does not
             replace a written agreement for services.
           </p>
         </Container>
       </section>
-      <section className="bg-paper">
+      <section data-reveal="section" className="bg-paper">
         <Container className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12 md:py-16">
           <aside className="md:col-span-4">
-            <p className="rounded border border-amber/40 bg-amber/5 p-5 font-body text-body-sm leading-relaxed text-charcoal">
+            <p data-reveal="card" className="motion-card rounded-lg border border-outline-variant bg-surface-container p-5 font-body text-body-sm leading-relaxed text-charcoal">
               <strong className="mb-1 block font-label text-label-lg">Draft for review</strong>
               Confirm the legal operating entity, governing jurisdiction, and final terms before
               publication.
             </p>
           </aside>
           <div className="flex flex-col gap-8 md:col-span-8">
-            {sections.map((section) => (
-              <article key={section.title} className="border-b border-outline-variant pb-6">
+            {sections.map((section, index) => (
+              <article
+                key={section.title}
+                data-reveal="card"
+                style={{ '--reveal-index': index }}
+                className="border-b border-outline-variant pb-6"
+              >
                 <h2 className="mb-3 font-headline text-headline-sm text-charcoal">
                   {section.title}
                 </h2>
@@ -64,7 +69,7 @@ export function Terms() {
             ))}
             <Link
               to="/start-a-project"
-              className="w-fit font-label text-label-lg text-forest underline-offset-4 hover:underline"
+              className="motion-link w-fit font-label text-label-lg text-secondary underline-offset-4 hover:underline"
             >
               Return to the project enquiry
             </Link>

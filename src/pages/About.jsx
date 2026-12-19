@@ -12,22 +12,23 @@ export function About() {
     <>
       <PageMeta title={pageMeta.about.title} description={pageMeta.about.description} />
 
-      <section className="border-b border-white/10 bg-ink text-white">
+      <section data-reveal="section" className="border-b border-outline-variant bg-surface-container-low">
         <Container className="grid grid-cols-1 items-center gap-8 py-14 md:grid-cols-12 md:gap-10 md:py-20">
-          <div className="motion-enter flex flex-col gap-5 md:col-span-6">
-            <SectionMarker className="text-amber-light">{about.marker}</SectionMarker>
-            <h1 className="text-balance font-display text-display-md-mobile text-white md:text-display-md">
+          <div data-reveal="hero-copy" className="flex flex-col gap-5 md:col-span-6">
+            <SectionMarker>{about.marker}</SectionMarker>
+            <h1 className="text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
               {about.title}
             </h1>
-            <p className="text-pretty font-body text-body-lg leading-relaxed text-white/70">
+            <p className="text-pretty font-body text-body-lg leading-relaxed text-on-surface-variant">
               {about.body}
             </p>
           </div>
-          <div className="motion-enter motion-enter-delay-1 rounded border border-white/15 bg-white/5 p-2 md:col-span-6">
+          <div data-reveal="card" className="overflow-hidden rounded-2xl border border-outline-variant bg-white p-2 shadow-lg md:col-span-6">
             <img
               src={about.image}
               alt={about.imageAlt}
-              className="h-56 w-full rounded-sm object-cover md:h-80"
+              data-reveal="image"
+              className="h-56 w-full rounded-xl object-cover md:h-80"
               width={640}
               height={320}
             />
@@ -35,7 +36,24 @@ export function About() {
         </Container>
       </section>
 
-      <section className="border-b border-outline-variant bg-paper">
+      <section data-reveal="section" className="border-b border-outline-variant bg-white">
+        <Container className="grid grid-cols-1 gap-6 py-14 md:grid-cols-2 md:gap-8 md:py-18">
+          <article data-reveal="card" className="rounded-xl border border-outline-variant bg-surface-container-low p-6 md:p-8">
+            <SectionMarker>Our Vision</SectionMarker>
+            <h2 className="mt-4 font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
+              {about.vision}
+            </h2>
+          </article>
+          <article data-reveal="card" className="rounded-xl border border-outline-variant bg-surface-container-low p-6 md:p-8">
+            <SectionMarker>Our Mission</SectionMarker>
+            <p className="mt-4 text-pretty font-body text-body-lg leading-relaxed text-on-surface-variant">
+              {about.mission}
+            </p>
+          </article>
+        </Container>
+      </section>
+
+      <section data-reveal="section" className="border-b border-outline-variant bg-paper">
         <Container className="grid grid-cols-1 items-start gap-8 py-14 md:grid-cols-12 md:gap-10 md:py-20">
           <div className="flex flex-col gap-gutter-sm md:col-span-5">
             <SectionMarker>{about.specMarker}</SectionMarker>
@@ -52,10 +70,10 @@ export function About() {
         </Container>
       </section>
 
-      <section className="bg-surface-container-low">
+      <section data-reveal="section" className="bg-surface-container-low">
         <Container className="flex flex-col gap-8 py-14 md:py-20">
           <div className="flex flex-col gap-gutter-sm">
-            <SectionMarker>{about.whyMarker}</SectionMarker>
+            <SectionMarker>Core Values &amp; Approach</SectionMarker>
             <h2 className="font-headline text-headline-lg-mobile text-charcoal md:text-headline-lg">
               {about.whyTitle}
             </h2>

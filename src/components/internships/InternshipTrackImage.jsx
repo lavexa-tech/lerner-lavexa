@@ -4,20 +4,20 @@ import { InternshipTrackIcon } from './InternshipTrackIcon'
 export function InternshipTrackImage({
   track,
   className = '',
-  loading = 'lazy',
+  loading = 'eager',
   label,
 }) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
     <div
-      className={`relative isolate aspect-[24/17] overflow-hidden bg-surface-container ${className}`}
+      className={`premium-image relative isolate aspect-[24/17] overflow-hidden bg-surface-container ${className}`}
     >
       {imageFailed ? (
         <div
           role="img"
           aria-label={`${track.title} illustration`}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-surface-container-low to-surface-container-high"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-container"
         >
           <InternshipTrackIcon track={track} className="h-16 w-16" />
           <span className="font-label text-label-md text-on-surface-variant">

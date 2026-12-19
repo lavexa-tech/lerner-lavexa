@@ -55,8 +55,8 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/70 bg-white/75 text-on-surface shadow-[0_8px_32px_rgba(36,56,77,0.08)] backdrop-blur-2xl">
-      <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-page-margin-mobile md:min-h-[84px] md:px-page-margin-desktop">
+    <header className="sticky top-0 z-50 border-b border-outline-variant bg-white/95 text-on-surface backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-4 px-6 lg:min-h-[84px] lg:px-10">
         <Logo />
 
         <NavigationLinks className="hidden items-center gap-8 md:flex" />

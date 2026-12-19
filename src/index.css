@@ -1,49 +1,49 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #24384d;
-  --color-ink-deep: #171c24;
-  --color-ink-soft: #eef3f8;
-  --color-ink-muted: #596575;
-  --color-ink-border: #e1e7ee;
-  --color-electric-blue: #58738f;
-  --color-electric-blue-bright: #435f7a;
-  --color-cyan: #c5ced8;
-  --color-cyan-light: #58738f;
-  --color-paper: #f7f9fc;
-  --color-charcoal: #171c24;
+  --color-ink: #063b2d;
+  --color-ink-deep: #17211b;
+  --color-ink-soft: #edf4ef;
+  --color-ink-muted: #59675e;
+  --color-ink-border: #dce6de;
+  --color-electric-blue: #5f806d;
+  --color-electric-blue-bright: #004532;
+  --color-cyan: #dce6de;
+  --color-cyan-light: #5f806d;
+  --color-paper: #f7f9f7;
+  --color-charcoal: #17211b;
 
-  --color-primary: #24384d;
+  --color-primary: #063b2d;
   --color-on-primary: #ffffff;
-  --color-primary-container: #eef3f8;
-  --color-on-primary-container: #24384d;
-  --color-secondary: #58738f;
+  --color-primary-container: #edf4ef;
+  --color-on-primary-container: #063b2d;
+  --color-secondary: #004532;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #dce3eb;
-  --color-on-secondary-container: #24384d;
-  --color-accent: #58738f;
-  --color-tertiary: #596575;
+  --color-secondary-container: #dce6de;
+  --color-on-secondary-container: #063b2d;
+  --color-accent: #5f806d;
+  --color-tertiary: #59675e;
   --color-on-tertiary: #ffffff;
   --color-error: #a52e2a;
   --color-on-error: #ffffff;
   --color-error-container: #f8e9e7;
   --color-on-error-container: #76211e;
   --color-background: #ffffff;
-  --color-on-background: #171c24;
+  --color-on-background: #17211b;
   --color-surface: #ffffff;
-  --color-surface-dim: #eef3f8;
+  --color-surface-dim: #edf4ef;
   --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f7f9fc;
-  --color-surface-container: #eef3f8;
-  --color-surface-container-high: #e5ebf1;
-  --color-surface-container-highest: #dce3eb;
-  --color-on-surface: #171c24;
-  --color-surface-variant: #eef3f8;
-  --color-on-surface-variant: #596575;
-  --color-outline: #8794a2;
-  --color-outline-variant: #e1e7ee;
-  --color-inverse-surface: #24384d;
+  --color-surface-container-low: #f7f9f7;
+  --color-surface-container: #edf4ef;
+  --color-surface-container-high: #dce6de;
+  --color-surface-container-highest: #dce6de;
+  --color-on-surface: #17211b;
+  --color-surface-variant: #edf4ef;
+  --color-on-surface-variant: #59675e;
+  --color-outline: #dce6de;
+  --color-outline-variant: #dce6de;
+  --color-inverse-surface: #063b2d;
   --color-inverse-on-surface: #ffffff;
   --color-inverse-primary: #c5ced8;
 
@@ -168,6 +168,10 @@
 }
 
 @layer base {
+  :root {
+    font-size: 16px;
+  }
+
   html {
     scroll-behavior: smooth;
     background: var(--color-background);
@@ -307,6 +311,63 @@ section[data-reveal='section'].is-visible::after {
 
 [data-reveal='image'].is-visible {
   clip-path: inset(0 0 0 0 round 2px);
+}
+
+.premium-image img {
+  transition:
+    transform 700ms cubic-bezier(0.2, 0, 0, 1),
+    filter 700ms cubic-bezier(0.2, 0, 0, 1);
+  animation: premium-image-enter 850ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.heading-reveal {
+  animation: heading-reveal 620ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.hero-light {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-light::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  background: radial-gradient(circle at 72% 34%, rgb(95 128 109 / 10%), transparent 42%);
+  content: '';
+  animation: hero-light-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes premium-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heading-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-light-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
 }
 
 .motion-card {
@@ -586,6 +647,10 @@ section[data-reveal='section'].is-visible::after {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .premium-image:hover img {
+    transform: scale(1.025);
+  }
+
   .motion-card:hover {
     border-color: rgb(88 115 143 / 42%);
     box-shadow:
@@ -688,7 +753,10 @@ section[data-reveal='section'].is-visible::after {
 
   .hero-orbit,
   .hero-poly,
-  .hero-glow {
+  .hero-glow,
+  .hero-light::before,
+  .heading-reveal,
+  .premium-image img {
     animation: none;
     transform: none;
   }

@@ -1,357 +1,129 @@
+import { internshipTracks, learningMethodology, internshipBenefits, internshipProfessionalNote } from '../content/internships'
+import { pageMeta } from '../content/site'
 import { InternshipApplicationForm } from '../components/internships/InternshipApplicationForm'
+import { InternshipTrackIcon } from '../components/internships/InternshipTrackIcon'
+import { InternshipTrackImage } from '../components/internships/InternshipTrackImage'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { Icon } from '../components/ui/Icon'
 import { PageMeta } from '../components/ui/PageMeta'
-import { SectionMarker } from '../components/ui/SectionMarker'
 import { Tag } from '../components/ui/Tag'
-import { InternshipTrackIcon } from '../components/internships/InternshipTrackIcon'
-import { InternshipTrackImage } from '../components/internships/InternshipTrackImage'
-import { InternshipProjectCard } from '../components/internships/InternshipProjectCard'
-import { InternshipTrackApplications } from '../components/internships/InternshipTrackApplications'
-import {
-  internshipBenefits,
-  internshipFaqs,
-  internshipProfessionalNote,
-  internshipTracks,
-  learningMethodology,
-} from '../content/internships'
-import { pageMeta } from '../content/site'
+import { TypingText } from '../components/ui/TypingText'
 
-function ContentList({ title, items, ordered = false }) {
-  const List = ordered ? 'ol' : 'ul'
-
-  return (
-    <section>
-      <h3 className="font-headline text-title-lg text-on-surface">{title}</h3>
-      <List
-        className={`mt-3 space-y-2 pl-5 font-body text-body-sm leading-relaxed text-on-surface-variant ${
-          ordered ? 'list-decimal' : 'list-disc'
-        }`}
-      >
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </List>
-    </section>
-  )
-}
-
-function InternshipTrack({ track, index }) {
-  return (
-    <article
-      id={track.slug}
-      tabIndex={-1}
-      data-reveal="card"
-      style={{ '--reveal-index': index }}
-      className="scroll-mt-28 overflow-hidden rounded-3xl border border-outline-variant bg-white shadow-[0_20px_60px_rgba(36,56,77,0.08)] outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-    >
-      <div className="grid items-start md:grid-cols-12">
-        <InternshipTrackImage
-          track={track}
-          label={`TRACK ${String(index + 1).padStart(2, '0')} / 05`}
-          className="w-full md:col-span-5 md:self-start"
-        />
-
-        <div className="flex flex-col gap-6 p-6 sm:p-8 md:col-span-7 md:p-9">
-          <div>
-            <p className="font-mono text-mono-sm uppercase tracking-[0.12em] text-secondary">
-              Internship learning track
-            </p>
-            <div className="mt-3 flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-low">
-                <InternshipTrackIcon track={track} className="h-7 w-7" />
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
-                {track.title}
-              </h2>
-            </div>
-            <p className="mt-3 font-body text-body-md leading-relaxed text-on-surface-variant">
-              {track.introduction}
-            </p>
-            <ul
-              aria-label={`${track.title} technologies`}
-              className="mt-4 flex flex-wrap gap-2"
-            >
-              {track.technologies.slice(0, 3).map((technology) => (
-                <li key={technology.name}>
-                  <Tag className="border border-outline-variant bg-white">
-                    {technology.name}
-                  </Tag>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-outline-variant bg-paper p-4">
-              <h3 className="font-label text-label-lg text-primary">Learning objectives</h3>
-              <ul className="mt-3 space-y-2 font-body text-body-sm leading-relaxed text-on-surface-variant">
-                {track.objectives.slice(0, 3).map((objective) => (
-                  <li key={objective} className="flex gap-2">
-                    <Icon name="check" className="mt-0.5 shrink-0 text-base text-secondary" />
-                    <span>{objective}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl border border-outline-variant bg-paper p-4">
-              <h3 className="font-label text-label-lg text-primary">Suggested prerequisites</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 font-body text-body-sm leading-relaxed text-on-surface-variant">
-                {track.prerequisites.map((prerequisite) => (
-                  <li key={prerequisite}>{prerequisite}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <Button
-            to={`/internships/${track.slug}`}
-            variant="secondary"
-            icon="arrow_forward"
-            className="w-fit px-4 py-2"
-          >
-            Explore Full Syllabus
-            <span className="sr-only"> for {track.title}</span>
-          </Button>
-
-          <details className="group rounded-xl border border-outline-variant bg-white open:bg-surface-container-low">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-label text-label-lg text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
-              <span>Preview syllabus and project details</span>
-              <Icon name="expand_more" className="text-xl transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="flex flex-col gap-8 border-t border-outline-variant p-5 sm:p-6">
-              <section>
-                <h3 className="mb-4 font-headline text-headline-sm text-on-surface">
-                  Topic-wise syllabus
-                </h3>
-                <div className="grid gap-4 lg:grid-cols-3">
-                  {track.syllabus.map((level, levelIndex) => (
-                    <section
-                      key={level.level}
-                      className="rounded-xl border border-outline-variant bg-white p-5"
-                    >
-                      <span className="font-mono text-mono-sm text-secondary">
-                        LEVEL 0{levelIndex + 1}
-                      </span>
-                      <h4 className="mt-2 font-headline text-title-lg text-on-surface">
-                        {level.level}
-                      </h4>
-                      <ul className="mt-4 list-disc space-y-2 pl-5 font-body text-body-sm leading-relaxed text-on-surface-variant">
-                        {level.topics.map((topic) => <li key={topic}>{topic}</li>)}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </section>
-
-              <ContentList
-                title="Practical exercises and assignments"
-                items={track.assignments}
-              />
-
-              <InternshipProjectCard track={track} headingLevel={3} />
-              <InternshipTrackApplications track={track} headingLevel={3} />
-
-              <section>
-                <h3 className="mb-4 font-headline text-title-lg text-on-surface">
-                  Technologies and tools
-                </h3>
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {track.technologies.map((technology) => (
-                    <li key={technology.name} className="rounded-xl border border-outline-variant bg-white p-4">
-                      <h4 className="font-label text-label-lg text-primary">{technology.name}</h4>
-                      <p className="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">
-                        {technology.role}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="mb-3 font-headline text-title-lg text-on-surface">
-                  Recommended official learning resources
-                </h3>
-                <ul className="flex flex-wrap gap-3">
-                  {track.resources.map((resource) => (
-                    <li key={resource.url}>
-                      <a
-                        className="motion-link inline-flex min-h-11 items-center rounded-full border border-outline-variant bg-white px-4 py-2 font-label text-label-md text-primary underline-offset-4 hover:border-secondary hover:underline"
-                        href={resource.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {resource.title}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          </details>
-        </div>
-      </div>
-    </article>
-  )
-}
+const internshipTypingPhrases = ['Learn by Building', 'Work on Real Projects', 'Develop Industry Skills', 'Build Your Career', 'Become Industry Ready']
 
 export function Internships() {
   return (
     <>
-      <PageMeta
-        title={pageMeta.internships.title}
-        description={pageMeta.internships.description}
-      />
+      <PageMeta title={pageMeta.internships.title} description={pageMeta.internships.description} />
 
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-paper to-surface-container">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_15%,rgba(197,206,216,0.6),transparent_44%)]" />
-        <Container className="relative grid gap-10 py-14 md:grid-cols-12 md:items-center md:py-20 lg:py-24">
-          <div className="flex flex-col items-start gap-6 md:col-span-7">
-            <SectionMarker>Learning at LAVEXA</SectionMarker>
-            <h1 className="max-w-3xl text-balance font-display text-display-md-mobile text-on-surface md:text-display-lg">
-              Build Technical Expertise, Solve Real-World Challenges and Engineer the Future of Innovation.
-            </h1>
-            <p className="max-w-2xl text-pretty font-body text-body-lg leading-relaxed text-on-surface-variant">
-              Explore five industry-focused technology tracks designed to help aspiring professionals develop practical skills through structured learning, hands-on assignments, real-world projects and expert guidance. Build your technical knowledge, work on practical engineering challenges and prepare for your professional career with LAVEXA.
-            </p>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Button href="#tracks" icon="arrow_downward" className="w-full sm:w-auto">
-                Explore the Tracks
-              </Button>
-              <Button href="#apply" variant="secondary" className="w-full sm:w-auto">
-                Apply Now
-              </Button>
-            </div>
+      <section className="hero-light scroll-mt-24 bg-primary text-white">
+        <Container className="grid items-center gap-10 py-16 md:grid-cols-12 lg:py-24">
+          <div className="md:col-span-7">
+            <span className="inline-flex rounded-full border border-white/20 px-4 py-2 font-mono text-mono-sm text-secondary-container">LAVEXA PROFESSIONAL TRAINING</span>
+            <h1 className="heading-reveal mt-7 max-w-4xl font-display text-4xl leading-[1.08] tracking-tight text-white lg:text-5xl">Build Technical Expertise, Solve Real-World Challenges and Engineer the Future of Innovation.</h1>
+            <p className="mt-7 max-w-2xl font-body text-lg leading-8 text-white/75">Explore five industry-focused technology tracks designed to help aspiring professionals develop practical skills through structured learning, hands-on assignments, real-world projects and expert guidance. Build your technical knowledge, work on practical engineering challenges and prepare for your professional career with LAVEXA.</p>
+            <TypingText
+              phrases={internshipTypingPhrases}
+              className="mt-5 text-secondary-container"
+            />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button href="#tracks" className="border-white bg-white px-7 py-3.5 text-primary">Explore Tracks</Button><Button href="#apply" variant="secondary" className="border-white/30 bg-white/10 px-7 py-3.5 text-white">Apply Now</Button></div>
           </div>
-
-          <div data-reveal="card" className="relative md:col-span-5">
-            <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-secondary/10 blur-2xl" />
-            <div className="relative rounded-3xl border border-white/80 bg-white/65 p-5 shadow-[0_28px_80px_rgba(36,56,77,0.14)] backdrop-blur-xl sm:p-7">
-              <p className="font-mono text-mono-sm uppercase tracking-[0.12em] text-secondary">
-                A considered progression
-              </p>
-              <div className="mt-6 flex flex-col gap-3">
-                {learningMethodology.map((stage, index) => (
-                  <div key={stage.title} className="flex items-center gap-4 rounded-xl border border-outline-variant bg-white/80 p-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container font-mono text-mono-sm text-primary">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h2 className="font-headline text-title-md text-on-surface">{stage.title}</h2>
-                      <p className="mt-1 font-body text-body-sm text-on-surface-variant">
-                        {stage.body}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="relative md:col-span-5">
+            <div className="absolute -left-5 -top-5 h-full w-full rounded-3xl bg-white/5" />
+            <div className="relative rounded-3xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur">
+              <div className="flex items-center justify-between"><span className="font-mono text-mono-sm text-secondary-container">YOUR LEARNING DASHBOARD</span><span className="rounded-full bg-white px-3 py-1.5 font-mono text-mono-sm text-primary">Week 4 of 12</span></div>
+              <div className="mt-5 space-y-3">{internshipTracks.map((track,index)=><div key={track.slug} className="grid grid-cols-[44px_1fr_auto] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10"><InternshipTrackIcon track={track} className="h-6 w-6 text-secondary-container" /></span><div><p className="font-label text-label-md text-white">{track.title}</p><div className="mt-2 h-1.5 rounded-full bg-white/10"><div className="h-1.5 rounded-full bg-secondary-container" style={{width:`${35+index*12}%`}} /></div></div><span className="font-mono text-mono-sm text-white/60">{35+index*12}%</span></div>)}</div>
             </div>
+            <div className="absolute -bottom-8 -right-3 hidden w-[55%] overflow-hidden rounded-2xl border-4 border-primary sm:block"><InternshipTrackImage track={internshipTracks[0]} className="aspect-[4/3] w-full" /></div>
           </div>
         </Container>
       </section>
 
-      <section data-reveal="section" className="bg-white">
-        <Container className="flex flex-col gap-8 py-14 md:py-20">
+      <section className="scroll-mt-24 bg-white py-16 md:py-24">
+        <Container>
           <div className="max-w-3xl">
-            <SectionMarker>Learning and career readiness</SectionMarker>
-            <h2 className="mt-4 text-balance font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
-              Your Growth Beyond Technical Learning
-            </h2>
-            <p className="mt-4 font-body text-body-lg leading-relaxed text-on-surface-variant">
-              Build practical capability, confidence and career readiness through a guided learning
-              experience focused on engineering work.
-            </p>
+            <p className="font-mono text-mono-sm text-secondary">LEARNING AND CAREER READINESS</p>
+            <h2 className="mt-4 font-headline text-3xl tracking-tight lg:text-4xl">Your Growth Beyond Technical Learning</h2>
           </div>
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {internshipBenefits.map((benefit, index) => (
-              <li
-                key={benefit.title}
-                data-reveal="card"
-                style={{ '--reveal-index': index }}
-                className="motion-card rounded-2xl border border-outline-variant bg-paper p-5 shadow-sm"
-              >
-                <h3 className="font-headline text-title-lg text-on-surface">{benefit.title}</h3>
-                <p className="mt-3 font-body text-body-sm leading-relaxed text-on-surface-variant">
-                  {benefit.body}
-                </p>
-              </li>
+              <article key={benefit.title} className="rounded-2xl border border-outline-variant bg-paper p-6">
+                <span className="font-mono text-mono-sm text-secondary">0{index + 1}</span>
+                <h3 className="mt-3 font-headline text-title-lg">{benefit.title}</h3>
+                <p className="mt-3 font-body text-body-sm leading-6 text-on-surface-variant">{benefit.body}</p>
+              </article>
             ))}
-          </ul>
-          <p className="rounded-xl border border-outline-variant bg-surface-container-low p-5 font-body text-body-md leading-relaxed text-on-surface-variant">
+          </div>
+          <p className="mt-6 rounded-2xl border border-outline-variant bg-surface-container-low p-5 font-body text-body-md leading-7 text-on-surface-variant">
             {internshipProfessionalNote}
           </p>
         </Container>
       </section>
 
-      <section id="tracks" data-reveal="section" className="border-t border-outline-variant bg-surface-container-low">
-        <Container className="flex flex-col gap-8 py-14 md:py-20">
-          <div className="max-w-3xl">
-            <SectionMarker>Five focused tracks</SectionMarker>
-            <h2 className="mt-4 text-balance font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
-              Choose a discipline. Grow one project from fundamentals to advanced practice.
-            </h2>
-            <p className="mt-4 font-body text-body-lg leading-relaxed text-on-surface-variant">
-              Each track includes a detailed syllabus and exactly one illustrative project that
-              develops through Beginner, Intermediate and Advanced stages. Expand a track to
-              explore its assignments, real-world applications, expected outcomes, tools and
-              official learning resources.
-            </p>
-            <p className="mt-3 font-body text-body-sm leading-relaxed text-on-surface-variant">
-              Track photos are licensed illustrative stock imagery; they do not depict LAVEXA staff,
-              offices or client sites.
-            </p>
+      <section className="scroll-mt-24 py-16 md:py-24">
+        <Container className="grid items-center gap-10 md:grid-cols-12">
+          <div className="relative md:col-span-6">
+            <div className="absolute -left-4 -top-4 h-full w-full rounded-3xl bg-surface-container" />
+            <InternshipTrackImage track={internshipTracks[1]} className="relative aspect-[4/3] w-full rounded-3xl" />
+            <div className="absolute bottom-5 left-5 rounded-2xl border border-outline-variant bg-white px-4 py-3 shadow-lg"><b className="block text-title-md text-primary">Project-led learning</b><span className="font-mono text-mono-sm text-secondary">Beginner to Advanced</span></div>
           </div>
-          <div className="flex flex-col gap-6">
-            {internshipTracks.map((track, index) => (
-              <InternshipTrack key={track.slug} track={track} index={index} />
-            ))}
+          <div className="md:col-span-6">
+            <p className="font-mono text-mono-sm text-secondary">A PRACTICAL APPROACH</p>
+            <h2 className="mt-4 font-headline text-3xl leading-tight tracking-tight lg:text-4xl">We focus on skills, not just degrees.</h2>
+            <div className="mt-6 space-y-4">{['Structured learning with clear weekly outcomes','Hands-on assignments and project reviews','Career guidance for technical interviews'].map(item => <div key={item} className="flex items-start gap-3"><Icon name="check_circle" className="mt-0.5 text-xl text-secondary" /><p className="font-body text-body-md text-on-surface-variant">{item}</p></div>)}</div>
+            <Button to="/internships#apply" className="mt-8 px-7 py-3.5">Apply Now</Button>
           </div>
         </Container>
       </section>
 
-      <section data-reveal="section" className="bg-white">
-        <Container className="flex flex-col gap-8 py-14 md:py-20">
-          <div className="max-w-2xl">
-            <SectionMarker>Learning methodology</SectionMarker>
-            <h2 className="mt-4 font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
-              Learn. Practice. Build. Present.
-            </h2>
+      <section id="tracks" className="scroll-mt-24 border-y border-outline-variant bg-paper py-16 md:py-24">
+        <Container>
+          <div className="max-w-2xl"><p className="font-mono text-mono-sm text-secondary">FIVE FOCUSED TRACKS</p><h2 className="mt-4 font-headline text-3xl tracking-tight lg:text-4xl">Choose a discipline and grow through one major project.</h2></div>
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {internshipTracks.map(track => <a key={track.slug} href={`#${track.slug}`} className="motion-card rounded-2xl border border-outline-variant bg-white p-5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-container"><InternshipTrackIcon track={track} className="h-7 w-7" /></span><p className="mt-4 font-headline text-title-md">{track.title}</p></a>)}
           </div>
-          <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {learningMethodology.map((stage, index) => (
-              <li key={stage.title} className="motion-card rounded-2xl border border-outline-variant bg-paper p-5">
-                <span className="font-mono text-mono-sm text-secondary">0{index + 1} / 04</span>
-                <h3 className="mt-3 font-headline text-title-lg text-on-surface">{stage.title}</h3>
-                <p className="mt-2 font-body text-body-md leading-relaxed text-on-surface-variant">
-                  {stage.body}
-                </p>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 
-      <section data-reveal="section" className="bg-paper">
-        <Container className="grid gap-8 py-14 md:grid-cols-12 md:py-20">
-          <div className="md:col-span-4">
-            <SectionMarker>Program information</SectionMarker>
-            <h2 className="mt-4 font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
-              Questions, answered clearly.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-3 md:col-span-8">
-            {internshipFaqs.map((item) => (
-              <details key={item.question} className="group rounded-xl border border-outline-variant bg-white p-5 open:shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
-                  {item.question}
-                  <Icon name="add" className="text-secondary transition-transform group-open:rotate-45" aria-hidden="true" />
-                </summary>
-                <p className="mt-4 border-t border-outline-variant pt-4 font-body text-body-md leading-relaxed text-on-surface-variant">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+      <div className="bg-white">
+        {internshipTracks.map((track,index) => {
+          const reversed = index % 2 === 1
+          return (
+            <section key={track.slug} id={track.slug} className={`scroll-mt-24 py-16 md:py-24 ${index % 2 ? 'bg-paper' : 'bg-white'}`}>
+              <Container className="grid items-center gap-10 md:grid-cols-12">
+                <div className={`relative md:col-span-6 ${reversed ? 'md:order-2' : ''}`}>
+                  <div className={`absolute ${reversed ? '-right-4' : '-left-4'} -top-4 h-full w-full rounded-3xl bg-surface-container`} />
+                  {track.icon === 'web' ? (
+                    <div className="relative rounded-3xl border border-outline-variant bg-white p-4 shadow-sm"><div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /></div><div className="mt-4 grid grid-cols-[70px_1fr] gap-3"><div className="min-h-64 rounded-xl bg-surface-container" /><div className="space-y-3"><div className="h-24 rounded-xl bg-surface-container" /><div className="grid grid-cols-2 gap-3"><div className="h-28 rounded-xl bg-paper" /><div className="h-28 rounded-xl bg-paper" /></div></div></div></div>
+                  ) : (
+                    <InternshipTrackImage track={track} className="relative aspect-[4/3] w-full rounded-3xl" />
+                  )}
+                  {track.icon === 'software' ? <div className="absolute bottom-5 right-5 rounded-2xl border border-outline-variant bg-white p-4 shadow-lg"><p className="font-mono text-mono-sm text-secondary">BUILD / TEST / REVIEW</p></div> : null}
+                  {track.icon === 'devops' ? <div className="absolute bottom-5 left-5 rounded-2xl border border-outline-variant bg-white px-4 py-3 shadow-lg"><p className="font-mono text-mono-sm text-primary">CI / CD / MONITOR</p></div> : null}
+                </div>
+                <div className={`md:col-span-6 ${reversed ? 'md:order-1' : ''}`}>
+                  <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-xl border border-outline-variant bg-white"><InternshipTrackIcon track={track} className="h-7 w-7" /></span><p className="font-mono text-mono-sm text-secondary">TRACK 0{index+1} / 05</p></div>
+                  <h2 className="mt-5 font-headline text-3xl tracking-tight lg:text-4xl">{track.title}</h2>
+                  <p className="mt-4 font-body text-lg leading-8 text-on-surface-variant">{track.introduction}</p>
+                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">{track.objectives.slice(0,4).map(objective => <li key={objective} className="flex gap-2 font-body text-body-sm text-on-surface-variant"><Icon name="check" className="mt-0.5 shrink-0 text-secondary" /><span>{objective}</span></li>)}</ul>
+                  <div className="mt-6 flex flex-wrap gap-2">{track.technologies.map(tech => <Tag key={tech.name}>{tech.name}</Tag>)}</div>
+                  <div className="mt-7 rounded-2xl border border-outline-variant bg-paper p-5">
+                    <p className="font-mono text-mono-sm text-secondary">MAJOR PROJECT</p><h3 className="mt-2 font-headline text-title-lg">{track.project.title}</h3>
+                    <div className="mt-4 grid gap-2 sm:grid-cols-3">{track.project.stages.map((stage,stageIndex)=><div key={stage.level} className="rounded-xl border border-outline-variant bg-white p-3"><span className="font-mono text-mono-sm text-secondary">0{stageIndex+1}</span><p className="mt-1 font-label text-label-md">{stage.level}</p></div>)}</div>
+                  </div>
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button to={`/internships/${track.slug}`} className="px-5 py-3">View Full Syllabus</Button><Button to="/internships#apply" variant="secondary" className="px-5 py-3">Apply Now</Button></div>
+                </div>
+              </Container>
+            </section>
+          )
+        })}
+      </div>
+
+      <section className="bg-paper py-16 md:py-24">
+        <Container>
+          <div className="max-w-2xl"><p className="font-mono text-mono-sm text-secondary">LEARNING METHODOLOGY</p><h2 className="mt-4 font-headline text-3xl tracking-tight lg:text-4xl">A clear path through each track.</h2></div>
+          <ol className="mt-9 grid gap-4 md:grid-cols-4">{learningMethodology.map((stage,index)=><li key={stage.title} className="rounded-2xl border border-outline-variant bg-white p-6"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-mono text-mono-sm text-white">0{index+1}</span><h3 className="mt-5 font-headline text-title-lg">{stage.title}</h3><p className="mt-2 font-body text-body-sm leading-6 text-on-surface-variant">{stage.body}</p></li>)}</ol>
         </Container>
       </section>
 
