@@ -94,11 +94,7 @@ export function Internships() {
               <Container className="grid items-center gap-10 md:grid-cols-12">
                 <div className={`relative md:col-span-6 ${reversed ? 'md:order-2' : ''}`}>
                   <div className={`absolute ${reversed ? '-right-4' : '-left-4'} -top-4 h-full w-full rounded-3xl bg-surface-container`} />
-                  {track.icon === 'web' ? (
-                    <div className="relative rounded-3xl border border-outline-variant bg-white p-4 shadow-sm"><div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /><span className="h-2.5 w-2.5 rounded-full bg-secondary-container" /></div><div className="mt-4 grid grid-cols-[70px_1fr] gap-3"><div className="min-h-64 rounded-xl bg-surface-container" /><div className="space-y-3"><div className="h-24 rounded-xl bg-surface-container" /><div className="grid grid-cols-2 gap-3"><div className="h-28 rounded-xl bg-paper" /><div className="h-28 rounded-xl bg-paper" /></div></div></div></div>
-                  ) : (
-                    <InternshipTrackImage track={track} className="relative aspect-[4/3] w-full rounded-3xl" />
-                  )}
+                  <InternshipTrackImage track={track} className="relative aspect-[4/3] w-full rounded-3xl" />
                   {track.icon === 'software' ? <div className="absolute bottom-5 right-5 rounded-2xl border border-outline-variant bg-white p-4 shadow-lg"><p className="font-mono text-mono-sm text-secondary">BUILD / TEST / REVIEW</p></div> : null}
                   {track.icon === 'devops' ? <div className="absolute bottom-5 left-5 rounded-2xl border border-outline-variant bg-white px-4 py-3 shadow-lg"><p className="font-mono text-mono-sm text-primary">CI / CD / MONITOR</p></div> : null}
                 </div>

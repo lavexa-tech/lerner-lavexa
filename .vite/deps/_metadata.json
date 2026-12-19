@@ -1,8 +1,42 @@
 {
-  "hash": "83d2cdd4",
+  "hash": "abaff3e4",
   "configHash": "72e29e80",
-  "lockfileHash": "e3b0c442",
-  "browserHash": "1c7b9f22",
-  "optimized": {},
-  "chunks": {}
+  "lockfileHash": "ce076299",
+  "browserHash": "f2b3c50e",
+  "optimized": {
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "4931c398",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.js",
+      "file": "react-router-dom.js",
+      "fileHash": "19ca6f6e",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "b89e2910",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "8325a062",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "react-KD50BIoF": {
+      "file": "react-KD50BIoF.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-C6ZTrTOY": {
+      "file": "react-dom-C6ZTrTOY.js",
+      "isDynamicEntry": false
+    }
+  }
 }

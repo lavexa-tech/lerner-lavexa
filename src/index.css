@@ -327,6 +327,7 @@ section[data-reveal='section'].is-visible::after {
 .hero-light {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 
 .hero-light::before {
