@@ -1,49 +1,53 @@
-const configuredEndpoint = import.meta.env.VITE_INTERNSHIP_ENDPOINT?.trim() || ''
 
-function getSecureEndpoint() {
-  if (!configuredEndpoint) return null
+import { supabase } from './supabase'
 
-  try {
-    const endpoint = new URL(configuredEndpoint)
-    if (
-      endpoint.protocol === 'https:' ||
-      (endpoint.protocol === 'http:' &&
-        ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname))
-    ) {
-      if (endpoint.username || endpoint.password || endpoint.search || endpoint.hash) return null
-      return endpoint.href
-    }
-  } catch {
-    return null
-  }
-
-  return null
-}
-
-export const isInternshipServiceConfigured = Boolean(getSecureEndpoint())
+export const isInternshipServiceConfigured = Boolean(
+  import.meta.env.VITE_SUPABASE_URL &&
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+)
 
 export async function submitInternshipApplication(application) {
-  const endpoint = getSecureEndpoint()
-  if (!endpoint) {
-    throw new Error('Online applications are not configured. Please contact LAVEXA directly.')
+  if (!isInternshipServiceConfigured) {
+    throw new Error('Supabase is not configured. Please try again later.')
   }
 
-  const body = new FormData()
-  body.set('name', application.name)
-  body.set('email', application.email)
-  body.set('phone', application.phone)
-  body.set('education', application.education)
-  body.set('track', application.track)
-  body.set('motivation', application.motivation)
-  if (application.resume) body.set('resume', application.resume)
+  let resumePath = null
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    body,
-  })
+  // Upload resume if provided
+  if (application.resume) {
+    const file = application.resume
+    const extension = file.name.split('.').pop().toLowerCase()
+    const filePath = `applications/${crypto.randomUUID()}.${extension}`
 
-  if (!response.ok) {
-    throw new Error('The application could not be submitted. Please try again later.')
+    const { data: uploadData, error: uploadError } =
+      await supabase.storage
+        .from('resumes')
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false,
+        })
+
+    if (uploadError) {
+      throw new Error('Resume upload failed: ' + uploadError.message)
+    }
+
+    resumePath = uploadData.path
+  }
+
+  // Save application details
+  const { error } = await supabase
+    .from('internship_applications')
+    .insert({
+      full_name: application.name,
+      email: application.email,
+      phone: application.phone,
+      qualification: application.education,
+      internship_track: application.track,
+      motivation: application.motivation,
+      resume_path: resumePath,
+    })
+
+  if (error) {
+    throw new Error('Application submission failed: ' + error.message)
   }
 }
